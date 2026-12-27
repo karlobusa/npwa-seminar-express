@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
-export function useDropdown(oznaka, opcije, pocetnaVrijednost, priPromjeni) {
-  const [vrijednost, setVrijednost] = useState(pocetnaVrijednost)
+export function useDropdown(oznaka, opcije, priPromjeni) {
+  const [vrijednost, setVrijednost] = useState('')
 
   function promijeni(event) {
     setVrijednost(event.target.value)

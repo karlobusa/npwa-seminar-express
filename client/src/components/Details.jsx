@@ -10,7 +10,7 @@ export class Details extends Component {
     fetch('http://127.0.0.1:3001/vina')
       .then((odgovor) => odgovor.json())
       .then((vina) => {
-        const [vino] = vina.filter((stavka) => stavka.id === this.props.id)
+        const vino = vina.find((stavka) => stavka.id === this.props.id)
         this.setState({ vino, poruka: 'Vino nije pronađeno.' })
       })
       .catch(() => this.setState({ poruka: 'Podaci nisu učitani.' }))

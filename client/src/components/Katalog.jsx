@@ -8,18 +8,18 @@ export function Katalog() {
   const [vrste, setVrste] = useState([])
   const [sorte, setSorte] = useState([])
   const [rezultati, setRezultati] = useState([])
-  const [odabirSorte, sorta, setSorta] = useDropdown(
-    'Sorta', [{ id: '', naziv: 'Sve sorte' }, ...sorte], '',
-  )
+
+  const opcijeSorti = [{ id: '', naziv: 'Sve sorte' }, ...sorte]
+  const [odabirSorte, sorta, setSorta] = useDropdown('Sorta', opcijeSorti)
 
   function ponistiSortu() {
     setSorta('')
     setSorte([])
   }
 
-  const [odabirVrste, vrsta] = useDropdown(
-    'Vrsta vina', [{ id: '', naziv: 'Sva vina' }, ...vrste], '', ponistiSortu,
-  )
+  const opcijeVrsta = [{ id: '', naziv: 'Sva vina' }, ...vrste]
+
+  const [odabirVrste, vrsta] = useDropdown('Vrsta vina', opcijeVrsta, ponistiSortu)
 
   useEffect(() => {
     fetch(`${API}/vrste`)
